@@ -133,3 +133,6 @@ end)
 hl.bind("SUPER + O", hl.dsp.exec_cmd("qs -c pebble ipc call corner toggle"))
 hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("qs -c pebble ipc call studio toggle"))
 hl.bind("SUPER + CTRL + O", hl.dsp.exec_cmd("qs -c pebble ipc call usage toggle"))
+
+-- Switch desktop: Caelestia <-> end-4 (ii)
+hl.bind("CTRL + SUPER + ALT + D", hl.dsp.exec_cmd("/home/yeab/.local/bin/desktop-switch toggle"))
