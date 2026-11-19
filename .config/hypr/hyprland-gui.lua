@@ -8,8 +8,29 @@ hl.config({
     general = {
         gaps_in = 3,
         gaps_out = 6,
+        snap = {
+            enabled = true,
+        },
     },
     gestures = {
         workspace_swipe_invert = true,
     },
+})
+
+-- Monitors
+hl.monitor({
+    output = "HDMI-A-1",
+    disabled = false,
+    mode = "1920x1080@60.00Hz",
+    position = "50x-50",
+    scale = 1,
+    cm = "srgb",
+})
+hl.monitor({
+    output = "eDP-1",
+    disabled = false,
+    mode = "1920x1080@60.01Hz",
+    position = "-1870x-50",
+    scale = 1,
+    cm = "srgb",
 })
