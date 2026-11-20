@@ -82,9 +82,9 @@ for _, ev in ipairs({ "window.open", "window.close", "window.destroy", "window.m
 end
 
 -- Desktop music card (~/.config/quickshell/desktop-media), blurred like Caelestia's panels
-hl.on("hyprland.start", function()
-    hl.exec_cmd("qs -c desktop-media -d")
-end)
+-- Hidden by default; Super+Alt+P shows/hides it.
+-- (To autostart it again, restore: hl.on("hyprland.start", function() hl.exec_cmd("qs -c desktop-media -d") end))
+hl.bind("SUPER + ALT + P", hl.dsp.exec_cmd("sh -c 'qs kill -c desktop-media || qs -c desktop-media -d'"))
 hl.layer_rule({ match = { namespace = "desktop-media" }, blur = true, ignore_alpha = 0.3 })
 
 -- Media keys control the most recently active player (playerctld tracks it),
