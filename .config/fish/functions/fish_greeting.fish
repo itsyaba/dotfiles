@@ -1,10 +1,17 @@
 function fish_greeting
-    echo -ne '\x1b[38;5;16m'  # Set colour to primary
-    echo '     ______           __          __  _       '
-    echo '    / ____/___ ____  / /__  _____/ /_(_)___ _ '
-    echo '   / /   / __ `/ _ \/ / _ \/ ___/ __/ / __ `/ '
-    echo '  / /___/ /_/ /  __/ /  __(__  ) /_/ / /_/ /  '
-    echo '  \____/\__,_/\___/_/\___/____/\__/_/\__,_/   '
-    set_color normal
-    command -v fastfetch &> /dev/null && fastfetch -c ~/.config/fastfetch/greeting.jsonc --key-padding-left 5
+    # Ax-Shell style fetch. Old Caelestia greeting: fish_greeting_caelestia
+    command -v fastfetch &> /dev/null; or return
+    set -l cfg ~/.config/fastfetch/ax.jsonc
+    if set -q KITTY_WINDOW_ID
+        # kitty: kitty graphics (tmux passthrough is on in tmux.conf)
+        if set -q TMUX
+            fastfetch -c $cfg --logo-type kitty
+        else
+            fastfetch -c $cfg --logo-type kitty-direct
+        end
+    else if string match -q 'foot*' -- $TERM; or set -q TMUX
+        fastfetch -c $cfg --logo-type sixel
+    else
+        fastfetch -c $cfg --logo-type none
+    end
 end
