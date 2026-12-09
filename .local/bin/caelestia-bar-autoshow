@@ -2,6 +2,9 @@
 # Show the Caelestia bar on the focused monitor when its workspace is empty,
 # hide it when windows are present. Called from Hyprland events (hypr-user.lua).
 
+# Only meaningful while the Caelestia profile is active (desktop-switch).
+[ "$(cat "$HOME/.local/share/desktop-profiles/active" 2>/dev/null || echo caelestia)" = caelestia ] || exit 0
+
 exec 9>"${XDG_RUNTIME_DIR:-/tmp}/caelestia-bar-autoshow.lock"
 flock 9
 sleep 0.15 # let Hyprland finish mapping/unmapping the window

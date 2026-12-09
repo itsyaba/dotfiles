@@ -1,124 +1,170 @@
 {
-  "appearance": {
-    "transparency": {
-      "enabled": true,
-      "base": 0.55,
-      "layers": 0.4
+    "appearance": {
+        "anim": {
+            "durations": {
+                "scale": 0.8
+            }
+        },
+        "transparency": {
+            "base": 0.55,
+            "enabled": true,
+            "layers": 0.4
+        }
     },
-    "anim": {
-      "durations": {
-        "scale": 0.8
-      }
-    }
-  },
-  "background": {
-    "wallpaperEnabled": true,
-    "desktopClock": {
-      "enabled": true,
-      "position": "top-center",
-      "scale": 1.4,
-      "shadow": {
-        "enabled": false,
-        "opacity": 0.5,
-        "blur": 0.4
-      }
+    "background": {
+        "desktopClock": {
+            "enabled": true,
+            "position": "top-center",
+            "scale": 1.4,
+            "shadow": {
+                "blur": 0.4,
+                "enabled": false,
+                "opacity": 0.5
+            }
+        },
+        "visualiser": {
+            "autoHide": true,
+            "blur": true,
+            "enabled": false,
+            "rounding": 2,
+            "spacing": 2.5
+        },
+        "wallpaperEnabled": true
     },
-    "visualiser": {
-      "enabled": false,
-      "autoHide": true,
-      "blur": true,
-      "rounding": 2,
-      "spacing": 2.5
-    }
-  },
-  "bar": {
-    "clock": {
-      "background": true
+    "bar": {
+        "clock": {
+            "background": true
+        },
+        "persistent": false,
+        "popouts": {
+            "tray": true
+        },
+        "scrollActions": {
+            "workspaces": true
+        },
+        "showOnHover": true,
+        "tray": {
+            "background": false,
+            "compact": true,
+            "recolour": false
+        },
+        "workspaces": {
+            "activeIndicator": true,
+            "occupiedBg": true,
+            "shown": 6
+        }
     },
-    "persistent": false,
-    "popouts": {
-      "tray": true
+    "border": {
+        "rounding": 21,
+        "thickness": 10
     },
-    "scrollActions": {
-      "workspaces": true
+    "general": {
+        "apps": {
+            "terminal": [
+                "kitty"
+            ]
+        },
+        "idle": {
+            "inhibitWhenAudio": true,
+            "lockBeforeSleep": false,
+            "timeouts": [
+                {
+                    "enabled": true,
+                    "idleAction": "lock",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": true,
+                    "respectInhibitors": true,
+                    "timeout": 180
+                },
+                {
+                    "enabled": true,
+                    "idleAction": "dpms off",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
+                    "returnAction": "dpms on",
+                    "timeout": 300
+                },
+                {
+                    "enabled": true,
+                    "idleAction": [
+                        "systemctl",
+                        "suspend"
+                    ],
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": true,
+                    "respectInhibitors": true,
+                    "timeout": 600
+                },
+                {
+                    "enabled": true,
+                    "idleAction": [
+                        "systemctl",
+                        "suspend"
+                    ],
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true,
+                    "timeout": 10800
+                }
+            ]
+        }
     },
-    "showOnHover": true,
-    "tray": {
-      "background": false,
-      "compact": true,
-      "recolour": false
+    "launcher": {
+        "favouriteApps": [
+            "zen",
+            "dev.zed.Zed",
+            "spotify",
+            "io.github.kukuruzka165.materialgram",
+            "kitty",
+            "io.github.seadve.Kooha"
+        ],
+        "useFuzzy": {
+            "apps": false
+        }
     },
-    "workspaces": {
-      "activeIndicator": true,
-      "shown": 6,
-      "occupiedBg": true
+    "notifs": {
+        "defaultExpireTimeout": 6500
+    },
+    "services": {
+        "clockFormat": "Auto",
+        "smartScheme": false,
+        "weatherUnits": "Celsius"
+    },
+    "utilities": {
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "mic"
+            },
+            {
+                "enabled": true,
+                "id": "settings"
+            },
+            {
+                "enabled": false,
+                "id": "gameMode"
+            },
+            {
+                "enabled": true,
+                "id": "dnd"
+            },
+            {
+                "enabled": false,
+                "id": "vpn"
+            }
+        ],
+        "toasts": {
+            "fullscreen": "off",
+            "nowPlaying": true
+        }
     }
-  },
-  "general": {
-    "apps": {
-      "terminal": [
-        "kitty"
-      ]
-    }
-  },
-  "launcher": {
-    "favouriteApps": [
-      "zen",
-      "dev.zed.Zed",
-      "spotify",
-      "io.github.kukuruzka165.materialgram",
-      "kitty",
-      "io.github.seadve.Kooha"
-    ],
-    "useFuzzy": {
-      "apps": false
-    }
-  },
-  "notifs": {
-    "defaultExpireTimeout": 6500
-  },
-  "services": {
-    "clockFormat": "Auto",
-    "weatherUnits": "Celsius",
-    "smartScheme": false
-  },
-  "utilities": {
-    "quickToggles": [
-      {
-        "enabled": true,
-        "id": "wifi"
-      },
-      {
-        "enabled": true,
-        "id": "bluetooth"
-      },
-      {
-        "enabled": true,
-        "id": "mic"
-      },
-      {
-        "enabled": true,
-        "id": "settings"
-      },
-      {
-        "enabled": false,
-        "id": "gameMode"
-      },
-      {
-        "enabled": true,
-        "id": "dnd"
-      },
-      {
-        "enabled": false,
-        "id": "vpn"
-      }
-    ],
-    "toasts": {
-      "nowPlaying": true
-    }
-  },
-  "border": {
-    "thickness": 10,
-    "rounding": 21
-  }
 }

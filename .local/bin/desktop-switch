@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Switch between desktop profiles: caelestia <-> ii (end-4 illogical-impulse)
-# Usage: desktop-switch [caelestia|ii|toggle|status]
+# Switch between desktop profiles: caelestia, lily (own shell, ~/Projects/lily), ii (end-4)
+# Usage: desktop-switch [caelestia|lily|ii|toggle|status]   (toggle cycles caelestia -> lily -> ii)
 #
 # Each profile owns its own ~/.config/hypr and GTK colour files. The inactive
 # profile is parked in ~/.local/share/desktop-profiles/<name>/. Switching moves
@@ -15,9 +15,9 @@ cur=$(cat "$P/active" 2>/dev/null || echo caelestia)
 arg=${1:-toggle}
 case $arg in
   status) echo "$cur"; exit 0 ;;
-  toggle) [[ $cur == caelestia ]] && target=ii || target=caelestia ;;
-  caelestia|ii) target=$arg ;;
-  *) echo "usage: desktop-switch [caelestia|ii|toggle|status]" >&2; exit 1 ;;
+  toggle) case $cur in caelestia) target=lily ;; lily) target=ii ;; *) target=caelestia ;; esac ;;
+  caelestia|lily|ii) target=$arg ;;
+  *) echo "usage: desktop-switch [caelestia|lily|ii|toggle|status]" >&2; exit 1 ;;
 esac
 [[ $target == "$cur" ]] && { echo "already on $cur"; exit 0; }
 [[ -d $P/$target/hypr ]] || { echo "profile '$target' has no hypr config in $P/$target" >&2; exit 1; }
@@ -44,6 +44,9 @@ case $cur in
              pkill -x gammastep || true ;;
   ii)        qs kill -c ii 2>/dev/null || true
              pkill -x hypridle || true ;;
+  lily)      qs kill -c lily 2>/dev/null || true
+             qs kill -p "$(readlink -f "$C/quickshell/lily")/lockscreen" 2>/dev/null || true
+             pkill -x gammastep || true ;;
 esac
 
 # 3. reload Hyprland with the new config
@@ -58,6 +61,10 @@ case $target in
     setsid -f qs -c ii >/dev/null 2>&1
     pgrep -x hypridle >/dev/null || setsid -f hypridle >/dev/null 2>&1
     hyprctl setcursor Bibata-Modern-Classic 24 >/dev/null 2>&1 || true
+    ;;
+  lily)
+    setsid -f qs -c lily -d >/dev/null 2>&1
+    pgrep -x gammastep >/dev/null || setsid -f sh -c 'sleep 1; gammastep' >/dev/null 2>&1
     ;;
   caelestia)
     setsid -f caelestia shell -d >/dev/null 2>&1
