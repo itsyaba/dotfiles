@@ -82,7 +82,7 @@ return {
     kbWindowCyclePrev          = "SHIFT + ALT + TAB",
     kbWindowGroupCycleNext     = "CTRL + ALT + TAB",
     kbWindowGroupCyclePrev     = "CTRL + SHIFT + ALT + TAB",
-    kbUngroup                  = "SUPER + U",
+    kbUngroup                  = "SUPER + SHIFT + U",
     kbToggleGroup              = "SUPER + Comma",
     kbGroupLockActive          = "SUPER + SHIFT + Comma",
 
@@ -106,6 +106,7 @@ return {
     -- Special workspaces toggles
     kbSpecialWs                = "SUPER + S",
     kbSlackWs                  = "SUPER + A",
+    kbUpNextWs                 = "SUPER + U",
     kbSystemMonitorWs          = "CTRL + SHIFT + Escape",
     kbMusicWs                  = "SUPER + M",
     kbCommunicationWs          = "SUPER + ALT + D",

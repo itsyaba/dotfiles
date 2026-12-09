@@ -35,6 +35,7 @@ local communication_app_tag = "communication_app"
 local todo_app_tag = "todo_app"
 local telegram_app_tag = "telegram_app"
 local slack_app_tag = "slack_app"
+local upnext_app_tag = "upnext_app"
 
 
 ----------------------
@@ -154,6 +155,9 @@ tagged_rule(todo_app_tag, {
 tagged_rule(telegram_app_tag, {
     "(io.github.kukuruzka165.)?materialgram|org.telegram.desktop|TelegramDesktop",
 }, "class")
+tagged_rule(upnext_app_tag, {
+    "io.github.itsyaba.UpNext",
+}, "class")
 tagged_rule(slack_app_tag, {
     "slack",
 }, "class")
@@ -205,6 +209,7 @@ create_tag(todo_app_tag, { workspace = "special:todo" })
 -- Don't let telegram steal focus (and pop open its special ws) on new messages
 create_tag(telegram_app_tag, { workspace = "special:telegram", suppress_event = "activatefocus" })
 create_tag(slack_app_tag, { workspace = "special:slack", suppress_event = "activatefocus" })
+create_tag(upnext_app_tag, { workspace = "special:upnext" })
 
 
 -------------------------

@@ -155,6 +155,7 @@ create_bind(vars.kbCloseWindow, hl.dsp.window.close())
 -- Special workspace toggles
 create_bind(vars.kbSpecialWs, fn.toggle("telegram"))
 create_bind(vars.kbSlackWs, fn.toggle("slack"))
+create_bind(vars.kbUpNextWs, fn.toggle("upnext"))
 create_bind(vars.kbSystemMonitorWs, fn.toggle("sysmon"))
 create_bind(vars.kbMusicWs, fn.toggle("music"))
 create_bind(vars.kbCommunicationWs, fn.toggle("communication"))

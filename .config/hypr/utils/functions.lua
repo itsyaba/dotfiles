@@ -127,6 +127,9 @@ local function default_config()
                 move    = true,
             },
         },
+        upnext = {
+            upnext = { enable = true, match = { { class = "io.github.itsyaba.UpNext" } }, command = { "/home/yeab/.local/bin/upnext" }, move = true },
+        },
         slack = {
             slack = { enable = true, match = { { class = "slack" } }, command = { "slack" }, move = true },
         },
