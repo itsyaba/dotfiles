@@ -25,7 +25,7 @@ adapted to run on Caelestia instead of Omarchy.
 |---|---|
 | `Super+O` or push the pointer into the bottom-left corner | **Control corner**: drag/scroll the brightness, volume and mic arcs; Wi-Fi, Bluetooth, DND, keep awake, game mode and record toggles (right-click for the full Caelestia panel); battery; shortcuts to Studio, Usage, Settings, Power |
 | `Super+Shift+O` | **Studio**: shell opacity, blur (live), window depth style and tuning per light/dark theme |
-| `Super+Ctrl+O` | **Usage limits**: % left per agent (Claude Code session/weekly, Codex), tokens today; *Token history* folds out 7 days + top models |
+| `Super+Ctrl+O` or `Super+Alt+O` | **Usage limits**: % left per agent (Claude Code cc and ccb accounts each with their own session/weekly limits and tokens, Codex), tokens today; *Token history* folds out 7 days + top models |
 | `.config/fastfetch/` | `fastfetch` = dashboard (ported); `greeting.jsonc` = compact fetch for new shells |
 | `.config/fish/`, `.config/kitty/`, `.config/starship.toml` | Shell and terminal |
 | `.local/bin/` | Small helper scripts |
